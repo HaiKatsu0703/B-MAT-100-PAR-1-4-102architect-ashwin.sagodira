@@ -5,7 +5,7 @@
 ## task01
 ##
 
-SRC	=	src/102architect.py
+SRC	=	src/102.py
 
 OBJ	=	$(SRC)
 
