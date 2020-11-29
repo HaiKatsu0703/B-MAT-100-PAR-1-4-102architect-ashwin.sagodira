@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-from tkinter import*
 import math
 import sys
 
@@ -73,20 +72,21 @@ def Ref(ax, ay, t, r):
     print("0.00    0.00    1.00")
     print("(%.2f, %.2f)" % a + " => " + "(%.2f, %.2f)" % res)
 
-def main(args):
-    if args[3] == "-t":
-        print("Translation along vector (" + args[4] + ", " + args[5] + ")")
-        Trans(int(args[1]), int(args[2]), args[3], int(args[4]), int(args[5]))
-    if args[3] == "-z":
-        print("Scaling by factors " + args[4] +  " and " + args[5])
-        Scal(int(args[1]), int(args[2]), args[3], int(args[4]), int(args[5]))
-    if args[3] == "-r":
-        print("Rotation by a " + args[4] + " degree angle")
-        Rot(int(args[1]), int(args[2]), args[3], int(args[4]))
-    if args[3] == "-s":
-        print("Reflection over an axis with an inclination angle of " + args[4] + " degrees")
-        Ref(int(args[1]), int(args[2]), args[3], int(args[4]))
+def main(argv):
+    if argv[3] == "-t":
+        print("Translation along vector (" + argv[4] + ", " + argv[5] + ")")
+        Trans(int(argv[1]), int(argv[2]), argv[3], int(argv[4]), int(argv[5]))
+    if argv[3] == "-z":
+        print("Scaling by factors " + argv[4] +  " and " + argv[5])
+        Scal(int(argv[1]), int(argv[2]), argv[3], int(argv[4]), int(argv[5]))
+    if argv[3] == "-r":
+        print("Rotation by a " + argv[4] + " degree angle")
+        Rot(int(argv[1]), int(argv[2]), argv[3], int(argv[4]))
+    if argv[3] == "-s":
+        print("Reflection over an axis with an inclination angle of " + argv[4] + " degrees")
+        Ref(int(argv[1]), int(argv[2]), argv[3], int(argv[4]))
+    return 0
 
-
-args = sys.argv
-main(args)
+if (__name__ == "__main__"):
+    main(sys.argv)
+    sys.exit(84)
